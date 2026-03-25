@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>16タイプ性格診断 | あなたの強みを見つけよう</title>
+    <meta name="description" content="モダンで美しいデザインの16タイプ性格診断アプリです。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- HEADER / PROGRESS -->
+        <header id="header" class="hidden">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="progress-text" id="progress-text">0%</div>
+        </header>
+        <!-- LANDING PAGE -->
+        <main id="landing-page" class="page active">
+            <div class="hero-shape hero-shape-1"></div>
+            <div class="hero-shape hero-shape-2"></div>
+            <div class="content-wrapper text-center glass-panel">
+                <h1 class="title">あなたの<span class="highlight">真の姿</span>を<br>解き明かそう</h1>
+                <p class="subtitle">12の質問に答えて、16タイプの中からあなたの性格を客観的に分析します。直感で答えてください。</p>
+                <button id="start-btn" class="btn-primary mt-8">診断をスタート <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+                <div class="time-estimate">⏳ 所要時間: 約2分</div>
+            </div>
+        </main>
+        <!-- QUESTION PAGE -->
+        <main id="question-page" class="page hidden">
+            <div class="content-wrapper">
+                <h2 id="question-text" class="question-text">質問テキストがここに入ります</h2>
+                
+                <div class="options-container">
+                    <span class="label agree-label">同意する</span>
+                    <div class="radio-group" id="radio-group">
+                        <input type="radio" name="answer" id="a-3" value="3" class="option-radio agree-3">
+                        <label for="a-3" class="circle agree-3-circle"></label>
+                        <input type="radio" name="answer" id="a-2" value="2" class="option-radio agree-2">
+                        <label for="a-2" class="circle agree-2-circle"></label>
+                        <input type="radio" name="answer" id="a-1" value="1" class="option-radio agree-1">
+                        <label for="a-1" class="circle agree-1-circle"></label>
+                        <input type="radio" name="answer" id="a-0" value="0" class="option-radio neutral">
+                        <label for="a-0" class="circle neutral-circle"></label>
+                        <input type="radio" name="answer" id="a--1" value="-1" class="option-radio disagree-1">
+                        <label for="a--1" class="circle disagree-1-circle"></label>
+                        <input type="radio" name="answer" id="a--2" value="-2" class="option-radio disagree-2">
+                        <label for="a--2" class="circle disagree-2-circle"></label>
+                        <input type="radio" name="answer" id="a--3" value="-3" class="option-radio disagree-3">
+                        <label for="a--3" class="circle disagree-3-circle"></label>
+                    </div>
+                    <span class="label disagree-label">反対する</span>
+                </div>
+                
+                <div class="nav-buttons">
+                    <button id="prev-btn" class="btn-secondary hidden"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> 前へ</button>
+                    <!-- 自動的に次へ進むようにするため、次へボタンは非表示または控えめに -->
+                </div>
+            </div>
+        </main>
+        <!-- RESULT PAGE -->
+        <main id="result-page" class="page hidden">
+            <div class="hero-shape result-shape-1"></div>
+            <div class="content-wrapper glass-panel text-center">
+                <p class="result-subtitle">あなたの性格タイプは...</p>
+                <div class="type-badge">
+                    <h1 id="result-type" class="result-title">INTJ</h1>
+                    <div id="result-name" class="result-name">建築家</div>
+                </div>
+                
+                <div class="result-description" id="result-description">
+                    説明テキストがここに入ります。
+                </div>
+                <div class="trait-bars">
+                    <div class="trait-row">
+                        <div class="trait-label">外向型 (E)</div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" id="bar-ei"></div></div>
+                        <div class="trait-label">内向型 (I)</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-label">直感型 (N)</div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" id="bar-sn"></div></div>
+                        <div class="trait-label">観察型 (S)</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-label">思考型 (T)</div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" id="bar-tf"></div></div>
+                        <div class="trait-label">感情型 (F)</div>
+                    </div>
+                    <div class="trait-row">
+                        <div class="trait-label">判断型 (J)</div>
+                        <div class="trait-bar-bg"><div class="trait-bar-fill" id="bar-jp"></div></div>
+                        <div class="trait-label">知覚型 (P)</div>
+                    </div>
+                </div>
+                <button id="restart-btn" class="btn-primary mt-8">もう一度診断する</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
